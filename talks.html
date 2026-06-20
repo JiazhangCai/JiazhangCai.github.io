@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talks &amp; Posters · Jiazhang Cai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="index.html">Jiazhang Cai</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="m">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html" class="active">Talks &amp; Posters</a>
+      <a href="teaching.html">Teaching &amp; Awards</a>
+      <a href="CV_Jiazhang_Cai.pdf" target="_blank">CV</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head wrap">
+  <div class="sec-label">Talks &amp; Posters</div>
+  <h1>Talks &amp; Posters</h1>
+  <p>Conference talks and poster presentations.</p>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <h2>Invited talks</h2>
+    <div class="tlist">
+      <div class="titem"><div class="y">2025</div><div class="what"><div class="ev">Eastern North American Region (ENAR) Spring Meeting</div><div class="loc">New Orleans, LA</div></div></div>
+      <div class="titem"><div class="y">2024</div><div class="what"><div class="ev">International Chinese Statistical Association (ICSA)</div><div class="loc">Wuhan, China</div></div></div>
+      <div class="titem"><div class="y">2023</div><div class="what"><div class="ev">Joint Statistical Meetings (JSM)</div><div class="loc">Toronto, Canada</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Poster presentations</h2>
+    <div class="tlist">
+      <div class="titem"><div class="y">2025</div><div class="what"><div class="ev">Georgia Statistics Day Conference (First Place Poster Award)</div><div class="loc">University of Georgia, Athens, GA</div></div></div>
+      <div class="titem"><div class="y">2025</div><div class="what"><div class="ev">Joint Statistical Meetings (JSM)</div><div class="loc">Nashville, TN</div></div></div>
+      <div class="titem"><div class="y">2025</div><div class="what"><div class="ev">Conference on Statistics in Genomics and Genetics</div><div class="loc">Minneapolis, MN</div></div></div>
+      <div class="titem"><div class="y">2024</div><div class="what"><div class="ev">Joint Statistical Meetings (JSM)</div><div class="loc">Portland, OR</div></div></div>
+      <div class="titem"><div class="y">2024</div><div class="what"><div class="ev">Georgia Statistics Day Conference</div><div class="loc">Emory University, Atlanta, GA</div></div></div>
+      <div class="titem"><div class="y">2023</div><div class="what"><div class="ev">ICSA China Conference</div><div class="loc">Chengdu, China</div></div></div>
+      <div class="titem"><div class="y">2021</div><div class="what"><div class="ev">Georgia Statistics Day Conference</div><div class="loc">Emory University, Atlanta, GA</div></div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Jiazhang Cai · Computational Biology · Icahn School of Medicine at Mount Sinai</div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent=new Date().getFullYear();
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('m').classList.remove('open')));
+</script>
+</body>
+</html>

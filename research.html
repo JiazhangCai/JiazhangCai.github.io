@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research · Jiazhang Cai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="index.html">Jiazhang Cai</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="m">
+      <a href="index.html">Home</a>
+      <a href="research.html" class="active">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks &amp; Posters</a>
+      <a href="teaching.html">Teaching &amp; Awards</a>
+      <a href="CV_Jiazhang_Cai.pdf" target="_blank">CV</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head wrap">
+  <div class="sec-label">Research</div>
+  <h1>Research</h1>
+  <p>My research is in computational biology, focused on turning large, noisy biological data into results that are reliable and easy to interpret. It spans three areas.</p>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <div class="themes">
+
+      <div class="theme">
+        <h3><span class="n">01</span> Spatial transcriptomics</h3>
+        <p>Spatial transcriptomics measures gene expression while keeping track of where each cell sits in the tissue. This makes it possible to study how cells are organized and how they interact, but the data are large and noisy, so results depend heavily on both measurement quality and the choice of method.</p>
+        <p>I develop methods that model and reduce this noise so that the spatial signal can be trusted. My work includes correcting measurement artifacts, recovering true expression patterns across tissue, and identifying spatial domains in a way that stays stable across different samples and platforms.</p>
+        <div class="tags"><span class="tag">Tissue architecture</span><span class="tag">Denoising</span><span class="tag">Spatial domains</span><span class="tag">Diffusion models</span></div>
+      </div>
+
+      <div class="theme">
+        <h3><span class="n">02</span> Multi-omics in biology</h3>
+        <p>Modern studies measure several layers of biology at once, such as the genome, transcriptome, epigenome, proteome, and metabolome. Each layer tells part of the story, and the harder question is how to combine them into one coherent picture of how a biological system works.</p>
+        <p>I build statistical methods that integrate these data types, recover the relationships between them, and handle the sparsity and high dimensionality that come with multi-omics measurements. The goal is to move from many separate readouts to a joint, interpretable model of the underlying biology.</p>
+        <div class="tags"><span class="tag">Data integration</span><span class="tag">High-dimensional data</span><span class="tag">Network analysis</span><span class="tag">Interpretability</span></div>
+      </div>
+
+      <div class="theme">
+        <h3><span class="n">03</span> AI for bioinformatics</h3>
+        <p>AI models, including large language models, are now strong at reading biological sequences such as proteins and genomes. For real use in biology, though, they need to be more than accurate: they have to run efficiently and to report how confident they are.</p>
+        <p>I study how to apply these models to biological problems in a reliable way, from protein function prediction to sequence analysis, with attention to efficiency, calibration, and interpretation. The aim is to make AI a dependable tool for biological discovery rather than a black box.</p>
+        <div class="tags"><span class="tag">Protein language models</span><span class="tag">Large language models</span><span class="tag">Calibration</span><span class="tag">Sequence analysis</span></div>
+      </div>
+
+    </div>
+    <p class="muted" style="margin-top:22px;font-size:.97rem"><b>Where I am headed:</b> as a postdoc in computational biology, I want to bring these three areas together, working toward interpretable models that combine spatial and multi-omics data to describe how cells behave.</p>
+  </section>
+
+  <section>
+    <div class="sec-label">Software</div>
+    <h2>Methods and software</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>WEST</h3>
+        <p>Weighted Ensemble for Spatial Transcriptomics. An ensemble method for robust spatial domain identification across platforms and species.</p>
+        <div class="plinks" style="margin-top:10px"><a href="https://github.com/JiazhangCai" target="_blank">GitHub &rsaquo;</a></div>
+      </div>
+      <div class="card">
+        <h3>SpaDiff</h3>
+        <p>Denoising of spot-swapping artifacts in sequence-based spatial transcriptomics, posed as a diffusion inverse problem.</p>
+        <div class="plinks" style="margin-top:10px"><a href="https://github.com/JiazhangCai" target="_blank">GitHub &rsaquo;</a></div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:.9rem">Replace these links with the exact repository URLs when ready.</p>
+  </section>
+
+  <section>
+    <div class="sec-label">Collaborations</div>
+    <h2>Selected collaborations</h2>
+    <p class="muted">Guo-Cheng Yuan Lab (Icahn School of Medicine, Mount Sinai) · Alabady Lab (Plant Biology, UGA) · SMART Lab (Veterinary Medicine, UGA) · IBM Thomas J. Watson Research Center · Ye Shen Lab (Public Health, UGA)</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Jiazhang Cai · Computational Biology · Icahn School of Medicine at Mount Sinai</div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent=new Date().getFullYear();
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('m').classList.remove('open')));
+</script>
+</body>
+</html>

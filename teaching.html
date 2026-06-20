@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teaching &amp; Awards · Jiazhang Cai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="index.html">Jiazhang Cai</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="m">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks &amp; Posters</a>
+      <a href="teaching.html" class="active">Teaching &amp; Awards</a>
+      <a href="CV_Jiazhang_Cai.pdf" target="_blank">CV</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head wrap">
+  <div class="sec-label">Teaching &amp; Awards</div>
+  <h1>Teaching &amp; Awards</h1>
+  <p>Teaching, mentoring, awards, and technical skills.</p>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <div class="cols">
+      <div class="mini">
+        <h3>Awards &amp; Grants</h3>
+        <ul>
+          <li><span>Poster Presentation Award, First Place, Georgia Statistics Day</span><span class="y">2025</span></li>
+          <li><span>Graduate School Summer Research Grant</span><span class="y">2025</span></li>
+          <li><span>Graduate School Conference Travel Grant</span><span class="y">2025</span></li>
+          <li><span>Graduate School Conference Travel Grant</span><span class="y">2024</span></li>
+          <li><span>Graduate School Summer Research Grant</span><span class="y">2024</span></li>
+          <li><span>ICSA Travel Fund</span><span class="y">2023</span></li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>Teaching (University of Georgia)</h3>
+        <ul>
+          <li><span>STAT 8070 · Statistical Computing II</span><span class="y">Sp 2026</span></li>
+          <li><span>STAT 8210 · Multivariate Theory &amp; Methods</span><span class="y">Sp 2022</span></li>
+          <li><span>STAT 2000 · Introductory Statistics</span><span class="y">Sp 2022</span></li>
+          <li><span>STAT 2000 · Introductory Statistics</span><span class="y">Fa 2021</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mentoring</h2>
+    <div class="tlist">
+      <div class="titem"><div class="y">2024</div><div class="what"><div class="ev">Undergraduate research, Vincent Nguyen (UGA)</div><div class="loc">Statistical analysis for veterinary clinical trial studies</div></div></div>
+      <div class="titem"><div class="y">2023</div><div class="what"><div class="ev">High school research, Nanthan Yuan</div><div class="loc">Statistical modeling for HIV classification</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical skills</h2>
+    <div class="chips">
+      <span class="chip">Python</span><span class="chip">R</span><span class="chip">C++</span><span class="chip">MATLAB</span>
+      <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Bioconductor</span><span class="chip">tidyverse</span>
+      <span class="chip">GPU computing</span><span class="chip">HPC / SLURM</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Jiazhang Cai · Computational Biology · Icahn School of Medicine at Mount Sinai</div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent=new Date().getFullYear();
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('m').classList.remove('open')));
+</script>
+</body>
+</html>
