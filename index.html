@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jiazhang Cai</title>
+<meta name="description" content="Jiazhang Cai — PhD candidate in Statistics at the University of Georgia. Statistical and machine learning methods for spatial transcriptomics, multi-omics, and AI for bioinformatics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf8;
+  --surface:#ffffff;
+  --ink:#1a1d24;
+  --muted:#5c6470;
+  --line:#e7e3db;
+  --accent:#7a1f2b;       /* UGA-ish deep red */
+  --accent-soft:#f3e7e7;
+  --navy:#1f2a44;
+  --radius:14px;
+  --maxw:980px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,250,248,.85);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-name{font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.nav-links{display:flex;gap:26px;font-size:.92rem;font-weight:500}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--accent);text-decoration:none}
+.nav-toggle{display:none;background:none;border:0;font-size:1.5rem;color:var(--ink);cursor:pointer}
+@media(max-width:680px){
+  .nav-links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 24px;border-top:1px solid var(--line)}
+  .nav-toggle{display:block}
+}
+
+/* ---------- HERO ---------- */
+header.hero{padding:72px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center}
+.hero h1{font-family:'Newsreader',serif;font-size:3rem;line-height:1.05;letter-spacing:-.02em;font-weight:600}
+.hero .role{color:var(--accent);font-weight:600;margin-top:6px;font-size:1.05rem}
+.hero .tagline{color:var(--muted);font-size:1.12rem;margin-top:18px;max-width:46ch}
+.hero-photo{position:relative}
+.hero-photo img{width:260px;height:260px;object-fit:cover;border-radius:50%;border:5px solid var(--surface);box-shadow:0 12px 40px rgba(31,42,68,.18);display:block;margin:0 auto}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:9px;font-size:.9rem;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{background:#641821;color:#fff}
+.btn svg{width:16px;height:16px}
+@media(max-width:680px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero .tagline{margin-left:auto;margin-right:auto}
+  .links{justify-content:center}
+  .hero h1{font-size:2.3rem}
+  .hero-photo{order:-1}
+  .hero-photo img{width:190px;height:190px}
+}
+
+/* ---------- SECTIONS ---------- */
+section{padding:46px 0;border-top:1px solid var(--line)}
+.sec-label{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+h2{font-family:'Newsreader',serif;font-size:1.85rem;font-weight:600;letter-spacing:-.01em;margin-bottom:22px}
+h3{font-size:1.08rem;font-weight:600;margin-bottom:6px}
+p+p{margin-top:14px}
+.lead{font-size:1.06rem;color:var(--ink)}
+.muted{color:var(--muted)}
+
+/* research themes */
+.themes{display:grid;gap:18px}
+.theme{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+.theme .tnum{font-family:'Newsreader',serif;color:var(--accent-soft);font-weight:600}
+.theme h3{display:flex;align-items:baseline;gap:10px}
+.theme h3 span.n{font-family:'Newsreader',serif;font-size:1.5rem;color:var(--accent);font-weight:600;line-height:1}
+.theme p{color:var(--muted);font-size:.97rem;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag{font-size:.78rem;background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:20px;font-weight:500}
+
+/* publications */
+.pub{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pub:last-child{border-bottom:0}
+.pub .yr{flex:0 0 54px;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;font-weight:600;padding-top:2px}
+.pub .body{flex:1}
+.pub .ttl{font-weight:600;color:var(--ink)}
+.pub .venue{font-style:italic;color:var(--muted)}
+.pub .auth{font-size:.9rem;color:var(--muted);margin-top:2px}
+.pub .auth b{color:var(--ink)}
+.pub .plinks{margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+.pub .plinks a{font-size:.82rem;font-weight:600}
+.badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--navy);color:#fff;margin-left:8px;vertical-align:middle;letter-spacing:.03em}
+.badge.review{background:#9a6a12}
+.badge.prep{background:#5c6470}
+
+/* projects */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.card h3{margin-bottom:4px}
+.card p{color:var(--muted);font-size:.95rem;margin-top:6px}
+@media(max-width:680px){.cards{grid-template-columns:1fr}}
+
+/* two-col lists */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:680px){.cols{grid-template-columns:1fr}}
+.mini h3{font-size:.95rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;margin-bottom:12px}
+.mini ul{list-style:none}
+.mini li{padding:7px 0;border-bottom:1px solid var(--line);font-size:.94rem;display:flex;justify-content:space-between;gap:14px}
+.mini li:last-child{border-bottom:0}
+.mini li .y{color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto;font-size:.85rem}
+
+/* skills */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 13px;font-size:.88rem;font-weight:500}
+
+/* contact */
+.contact-box{background:var(--navy);color:#fff;border-radius:var(--radius);padding:34px 36px;text-align:center}
+.contact-box h2{color:#fff}
+.contact-box p{color:#c8cedd}
+.contact-box a{color:#fff;font-weight:600}
+.contact-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:18px;font-weight:600}
+
+footer{padding:30px 0 50px;text-align:center;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <span class="nav-name">Jiazhang Cai</span>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="m">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#software">Software</a>
+      <a href="#more">Awards &amp; Teaching</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Jiazhang Cai</h1>
+      <div class="role">PhD Candidate in Statistics · University of Georgia</div>
+      <p class="tagline">I build statistically grounded, uncertainty-aware machine learning methods for spatial transcriptomics, multi-omics data, and AI for bioinformatics.</p>
+      <div class="links">
+        <a class="btn primary" href="CV_Jiazhang_Cai.pdf" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Download CV
+        </a>
+        <a class="btn" href="https://scholar.google.com/citations?user=5kr0f54AAAAJ&hl=en" target="_blank">Google Scholar</a>
+        <a class="btn" href="https://github.com/JiazhangCai" target="_blank">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/jiazhang-cai-1a4a2b240/" target="_blank">LinkedIn</a>
+        <a class="btn" href="mailto:jc27544@uga.edu">Email</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="headshot_square.jpg" alt="Jiazhang Cai">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sec-label">About</div>
+    <h2>Turning complex biological data into mechanistic understanding</h2>
+    <p class="lead">I am a PhD candidate in Statistics at the University of Georgia (expected 2026), working with Prof. Ping Ma. My research builds statistically grounded and computationally scalable frameworks that transform high-dimensional biological measurements — spatial transcriptomics, multi-omics, and large-scale sequencing — into interpretable, mechanistic insight.</p>
+    <p>I work from the principle that predictive accuracy alone is insufficient for scientific discovery: models must be interpretable, uncertainty-quantified, and grounded in biological structure. My methods draw on non-parametric modeling, diffusion-based generative modeling, ensemble learning, network analysis, and large language models tailored for bioinformatics. Rather than treating AI systems as purely algorithmic tools, I formalize them within statistical paradigms that enable calibration, uncertainty assessment, and rigorous validation.</p>
+    <p>To date I have authored 30+ peer-reviewed and in-progress articles across statistics, bioinformatics, and veterinary clinical research, and collaborate with labs at Mount Sinai, UGA, and IBM Research. I am on the job market for research roles in academia and industry.</p>
+  </section>
+
+  <section id="research">
+    <div class="sec-label">Research</div>
+    <h2>Three research themes</h2>
+    <div class="themes">
+
+      <div class="theme">
+        <h3><span class="n">01</span> Statistical Foundations for Spatial Transcriptomics</h3>
+        <p>Spatial transcriptomics resolves gene expression within intact tissue, but the data are high-dimensional and noisy. I develop principled frameworks to model, quantify, and mitigate this uncertainty. <b>SpaDiff</b> treats spot-swapping as a diffusion process and mathematically reverses it to recover the latent spatial distribution of transcripts, grounded in biophysical modeling rather than heuristic smoothing. <b>WEST</b> reframes spatial domain identification as an adaptive ensemble / model-averaging problem, learning gene-specific weights to improve robustness across platforms and species.</p>
+        <div class="tags"><span class="tag">Diffusion models</span><span class="tag">Ensemble learning</span><span class="tag">Spatial inference</span><span class="tag">Uncertainty quantification</span></div>
+      </div>
+
+      <div class="theme">
+        <h3><span class="n">02</span> Microbiome Ecology &amp; Multi-Omics Integration</h3>
+        <p>Microbial communities mediate essential biological processes, yet how host genetics shapes microbial composition and function remains open. In the carnivorous <i>Sarracenia</i> pitcher-plant system, I showed that host genotype drives structural divergence while preserving functional stability across an F1/F2 mapping population. Methodologically, I contributed to <b>MultiCoP</b>, a framework combining adaptive correlation search with random projection to recover nonlinear microbe–metabolite interaction networks in compositional, high-dimensional regimes.</p>
+        <div class="tags"><span class="tag">16S / metatranscriptomics</span><span class="tag">Network analysis</span><span class="tag">Compositional data</span><span class="tag">Host–microbiome</span></div>
+      </div>
+
+      <div class="theme">
+        <h3><span class="n">03</span> AI for Bioinformatics — Scalable &amp; Interpretable LLMs</h3>
+        <p>Biological applications of AI demand more than accuracy — they need deployable, uncertainty-aware, interpretable models. In <b>Multi-Teacher Bayesian Knowledge Distillation</b>, I led the protein subcellular-localization case study, relating model uncertainty to sequence features and functional ambiguity. Through large-scale surveys on LLM alignment, knowledge distillation, and reasoning, I help systematize how representation learning, uncertainty, and structured reasoning interact in scientific and biomedical settings.</p>
+        <div class="tags"><span class="tag">Protein language models</span><span class="tag">Knowledge distillation</span><span class="tag">Calibration</span><span class="tag">LLMs</span></div>
+      </div>
+
+    </div>
+    <p class="muted" style="margin-top:22px;font-size:.95rem"><b>Future direction:</b> uncertainty-aware, interpretable AI for multi-omics integration — building large-model frameworks for <i>virtual cell modeling</i> that jointly represent transcriptomic, epigenomic, proteomic, and genomic signals under coherent statistical inference.</p>
+  </section>
+
+  <section id="publications">
+    <div class="sec-label">Publications</div>
+    <h2>Selected publications</h2>
+
+    <div class="pub">
+      <div class="yr">2025</div>
+      <div class="body">
+        <div class="ttl">SpaDiff: Denoising for sequence-based spatial transcriptomics via diffusion process <span class="badge review">Under review</span></div>
+        <div class="auth"><b>J. Cai</b>, Y. Chen, L. Fang, W. Zhong, G. C. Yuan, P. Ma</div>
+        <div class="venue">Cell Reports Methods (under review) · bioRxiv 2025</div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="yr">2024</div>
+      <div class="body">
+        <div class="ttl">WEST is an ensemble method for spatial transcriptomics analysis</div>
+        <div class="auth"><b>J. Cai</b>, H. Cheng, S. Wu, W. Zhong, G. C. Yuan, P. Ma</div>
+        <div class="venue">Cell Reports Methods, 4(11)</div>
+        <div class="plinks"><a href="https://doi.org/10.1016/j.crmeth.2024.100886" target="_blank">DOI ↗</a></div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="yr">2026</div>
+      <div class="body">
+        <div class="ttl">Multi-teacher Bayesian knowledge distillation for protein localization with uncertainty quantification <span class="badge review">In press</span></div>
+        <div class="auth">L. Fang, Y. Chen, <b>J. Cai</b>, W. Zhong, P. Ma</div>
+        <div class="venue">Journal of the American Statistical Association — Case Studies</div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="yr">2023</div>
+      <div class="body">
+        <div class="ttl">Subsampling in large graphs using Ricci curvature</div>
+        <div class="auth">S. Wu, H. Cheng, <b>J. Cai</b>, P. Ma, W. Zhong</div>
+        <div class="venue">International Conference on Learning Representations (ICLR)</div>
+        <div class="plinks"><a href="https://openreview.net/forum?id=w9WUQkBvpI" target="_blank">OpenReview ↗</a></div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="yr">2026</div>
+      <div class="body">
+        <div class="ttl">Large language models for bioinformatics</div>
+        <div class="auth">W. Ruan, Y. Lyu, J. Zhang, <b>J. Cai</b>, … T. Liu</div>
+        <div class="venue">Quantitative Biology, 14(1), e70014</div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="yr">2024</div>
+      <div class="body">
+        <div class="ttl">The microbiome and metatranscriptome of the Sarracenia mapping population reveal complex assembly and function</div>
+        <div class="auth"><b>J. Cai</b>, I. Mohsin, W. Rogers, M. Zhang, L. Jiang, R. Malmberg, M. Alabady</div>
+        <div class="venue">Frontiers in Plant Science, 15, 1445713</div>
+        <div class="plinks"><a href="https://doi.org/10.3389/fpls.2024.1445713" target="_blank">DOI ↗</a></div>
+      </div>
+    </div>
+
+    <p class="muted" style="margin-top:20px;font-size:.95rem">Full list of 30+ publications — including preprints, works under review, and veterinary clinical collaborations — on <a href="https://scholar.google.com/citations?user=5kr0f54AAAAJ&hl=en" target="_blank">Google Scholar</a> and in my <a href="CV_Jiazhang_Cai.pdf" target="_blank">CV</a>.</p>
+  </section>
+
+  <section id="software">
+    <div class="sec-label">Software</div>
+    <h2>Methods &amp; software</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>WEST</h3>
+        <p>Weighted Ensemble for Spatial Transcriptomics — adaptive ensemble framework for robust spatial domain identification across platforms and species.</p>
+        <div class="plinks" style="margin-top:10px"><a href="https://github.com/JiazhangCai" target="_blank">GitHub ↗</a></div>
+      </div>
+      <div class="card">
+        <h3>SpaDiff</h3>
+        <p>Physically-informed denoising of spot-swapping artifacts in sequence-based spatial transcriptomics, formulated as a diffusion inverse problem.</p>
+        <div class="plinks" style="margin-top:10px"><a href="https://github.com/JiazhangCai" target="_blank">GitHub ↗</a></div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:.9rem">↳ Replace these links with the exact repository URLs when ready.</p>
+  </section>
+
+  <section id="more">
+    <div class="sec-label">Recognition</div>
+    <h2>Awards &amp; Teaching</h2>
+    <div class="cols">
+      <div class="mini">
+        <h3>Awards &amp; Grants</h3>
+        <ul>
+          <li><span>Poster Presentation Award (First Place), Georgia Statistics Day</span><span class="y">2025</span></li>
+          <li><span>Graduate School Summer Research Grant</span><span class="y">2025</span></li>
+          <li><span>Graduate School Conference Travel Grant</span><span class="y">2024–25</span></li>
+          <li><span>Graduate School Summer Research Grant</span><span class="y">2024</span></li>
+          <li><span>ICSA Travel Fund</span><span class="y">2023</span></li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>Teaching (UGA)</h3>
+        <ul>
+          <li><span>STAT 8070 · Statistical Computing II</span><span class="y">Sp 2026</span></li>
+          <li><span>STAT 8210 · Multivariate Theory &amp; Methods</span><span class="y">Sp 2022</span></li>
+          <li><span>STAT 2000 · Introductory Statistics</span><span class="y">2021–22</span></li>
+          <li><span>Mentoring: high-school &amp; undergrad research</span><span class="y">2023–25</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:34px">
+      <h3 style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">Technical skills</h3>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">R</span><span class="chip">C++</span><span class="chip">MATLAB</span>
+        <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Bioconductor</span><span class="chip">tidyverse</span>
+        <span class="chip">GPU computing</span><span class="chip">HPC / SLURM</span>
+      </div>
+    </div>
+
+    <div style="margin-top:30px">
+      <h3 style="font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">Selected collaborations</h3>
+      <p class="muted" style="font-size:.95rem">Guo-Cheng Yuan Lab (Icahn School of Medicine, Mount Sinai) · Alabady Lab (Plant Biology, UGA) · SMART Lab (Veterinary Medicine, UGA) · IBM Thomas J. Watson Research Center · Ye Shen Lab (Public Health, UGA)</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Get in touch</h2>
+      <p>Open to research positions in academia and industry. Happy to chat about spatial omics, uncertainty-aware ML, and AI for biology.</p>
+      <div class="contact-links">
+        <a href="mailto:jc27544@uga.edu">jc27544@uga.edu</a>
+        <a href="https://scholar.google.com/citations?user=5kr0f54AAAAJ&hl=en" target="_blank">Scholar</a>
+        <a href="https://github.com/JiazhangCai" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/jiazhang-cai-1a4a2b240/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="y"></span> Jiazhang Cai · Department of Statistics, University of Georgia · Athens, GA
+</footer>
+
+<script>
+  document.getElementById('y').textContent=new Date().getFullYear();
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('m').classList.remove('open')));
+</script>
+</body>
+</html>
